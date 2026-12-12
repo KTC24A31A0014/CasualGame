@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using KTC.Game;
 
 namespace KTC.Player
 {
@@ -11,6 +11,8 @@ namespace KTC.Player
         private const int DEFAULT_LANE_INDEX = 1;
         private const float PLAYER_Y = -3f;
         private const float LANE_WIDTH = 2f;
+        private const int LANE_DIRECTION_LEFT = -1;
+        private const int LANE_DIRECTION_RIGHT = 1;
 
         private static readonly float[] LANE_POSITIONS = { -2f, 0f, 2f };
 
@@ -25,14 +27,13 @@ namespace KTC.Player
         private bool _isMoving = false;
 
 
-        void Start()
+        private void Start()
         {
             _targetX = LANE_POSITIONS[_currentLane];
             transform.position = new Vector3(_targetX, PLAYER_Y, 0f);
         }
 
-        // Update is called once per frame
-        void Update()
+        private void Update()
         {
             HandleInput();
             MovePlayer();
@@ -40,6 +41,8 @@ namespace KTC.Player
 
         private void HandleInput()
         {
+            if (GameManager.Instance.IsGameOver) return;
+            if (GameManager.Instance == null) return;
             if (_isMoving) return;
 
             Keyboard keyboard = Keyboard.current;
@@ -47,13 +50,13 @@ namespace KTC.Player
 
             if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame)
             {
-                ChangeLane(-1);
+                ChangeLane(LANE_DIRECTION_LEFT);
                 GameManager.Instance.PlayMoveSound();
             }
 
             if (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame)
             {
-                ChangeLane(1);
+                ChangeLane(LANE_DIRECTION_RIGHT);
                 GameManager.Instance.PlayMoveSound();
             }
         }
@@ -75,7 +78,7 @@ namespace KTC.Player
 
             position.x = Mathf.MoveTowards(position.x, _targetX, Time.deltaTime / _moveDuration * LANE_WIDTH);
 
-            transform.position = position; ;
+            transform.position = position;
 
             if (Mathf.Approximately(position.x, _targetX))
             {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using KTC.Game;
 
 namespace KTC.Obstacle
 {

@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.Serialization;
+using KTC.Game;
 
 namespace KTC.Obstacle
 {
     public class ObstacleSpawner : MonoBehaviour
     {
         private const float SPAWN_Y = 6f;
-        private const float INTERVAL_DECREACE_PER_SECOND = 0.01f;
+        private const float INTERVAL_DECREASE_PER_SECOND = 0.01f;
 
         private static readonly float[] LANE_POSITIONS = { -2f, 0f, 2f };
 
@@ -31,7 +32,7 @@ namespace KTC.Obstacle
 
             float elaspeed = GameManager.Instance.ElapsedTime;
 
-            float interval = Mathf.Max(_minInterval, _initialInterval - elaspeed * INTERVAL_DECREACE_PER_SECOND);
+            float interval = Mathf.Max(_minInterval, _initialInterval - elaspeed * INTERVAL_DECREASE_PER_SECOND);
 
             if (_timer >= interval)
             {

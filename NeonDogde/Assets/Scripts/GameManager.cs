@@ -3,12 +3,15 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using TMPro;
 
+namespace KTC.Game
+{
     public class GameManager : MonoBehaviour
     {
         private const float NORMAL_TIME_SCALE = 1f;
         private const float BASE_OBSTACLE_SPEED = 4f;
         private const float OBSTACLE_SPEED_INCREASE_PER_SECOND = 0.08f;
         private const float MAX_OBSTACLE_SPEED = 9f;
+        private const float STOPPED_TIME_SCALE = 0f;
 
         public static GameManager Instance { get; private set; } = null;
 
@@ -21,10 +24,10 @@ using TMPro;
         [SerializeField] private GameObject _gameOverPanel = null;
 
         [FormerlySerializedAs("audioSource")]
-        [SerializeField] private AudioSource _audioSource;
-        [SerializeField] private AudioClip _moveClip;
-        [SerializeField] private AudioClip _hitClip;
-        
+        [SerializeField] private AudioSource _audioSource = null;
+        [SerializeField] private AudioClip _moveClip = null;
+        [SerializeField] private AudioClip _hitClip = null;
+
 
         public float ElapsedTime { get; private set; } = 0f;
 
@@ -34,10 +37,6 @@ using TMPro;
 
         private void Awake()
         {
-            Instance = this;
-            Time.timeScale = 1f;
-
-
             if (Instance != null && Instance != this)
             {
                 Destroy(gameObject);
@@ -68,9 +67,9 @@ using TMPro;
 
             IsGameOver = true;
             PlayHitSound();
-            Time.timeScale = 0f;
+            Time.timeScale = STOPPED_TIME_SCALE;
             _gameOverPanel.SetActive(true);
-            
+
         }
 
         public void Restart()
@@ -81,7 +80,7 @@ using TMPro;
 
         private string FormatScore()
         {
-            return string.Format(GameTextConst.SCORE_FORMAT, Mathf.FloorToInt(ElapsedTime));
+            return string.Format(ConstGame.SCORE_FORMAT, Mathf.FloorToInt(ElapsedTime));
         }
 
         public void PlayMoveSound()
@@ -94,3 +93,4 @@ using TMPro;
             _audioSource.PlayOneShot(_hitClip);
         }
     }
+}
