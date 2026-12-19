@@ -28,6 +28,8 @@ namespace KTC.Game
         [SerializeField] private AudioClip _moveClip = null;
         [SerializeField] private AudioClip _hitClip = null;
 
+        [SerializeField] private RankingView _rankingView = null;
+
 
         public float ElapsedTime { get; private set; } = 0f;
 
